@@ -1,1 +1,706 @@
-"Hello World" 
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anuradha Iyer — Cloud, DevOps &amp; AI Engineering</title>
+  <meta name="description" content="Cloud & DevOps Engineer focused on AWS architecture, infrastructure automation, cloud security, FinOps, and open-source tools including AWS Insights, tfcost, and kube-matrix-2." />
+  <link rel="canonical" href="https://anuradhaviyer.github.io/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Anuradha Iyer — Cloud, DevOps & AI Engineering" />
+  <meta property="og:description" content="Building practical cloud platforms, open-source FinOps tools, and intelligent DevOps automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anuradhaviyer.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anuradha Iyer — Cloud, DevOps & AI Engineering" />
+  <meta name="twitter:description" content="Building practical cloud platforms, open-source FinOps tools, and intelligent DevOps automation." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235B4CE6'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23FFFFFF'%3E%3E_%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              indigo: '#5B4CE6',
+              blue: '#2563EB',
+              tint: '#F1F5FD',
+              soft: '#EEF2FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    :focus-visible {
+      outline: 2px solid #5B4CE6;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+      border-color: #CBD5E1;
+    }
+    [role="tab"][aria-selected="true"] {
+      background-color: #5B4CE6;
+      color: #FFFFFF;
+      border-color: #5B4CE6;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-indigo to-brand-blue font-mono text-sm font-bold text-white shadow-sm">
+          &gt;_
+        </span>
+        <div>
+          <span class="block text-sm font-bold tracking-tight text-slate-900 group-hover:text-brand-indigo transition-colors">Anuradha Iyer</span>
+          <span class="block font-mono text-[11px] text-slate-500">Cloud &middot; DevOps &middot; AI</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation" class="hidden items-center gap-6 md:flex">
+        <a href="#about" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">About</a>
+        <a href="#aws-insights" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">AWS Insights</a>
+        <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Projects</a>
+        <a href="#skills" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Skills</a>
+        <a href="#experience" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Experience</a>
+        <a href="#writing" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Writing</a>
+        <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Contact</a>
+        <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors">
+          GitHub &#8599;
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu"
+              class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden">
+      <nav aria-label="Mobile navigation" class="flex flex-col space-y-2">
+        <a href="#about" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">About</a>
+        <a href="#aws-insights" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">AWS Insights</a>
+        <a href="#projects" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Projects</a>
+        <a href="#skills" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Skills</a>
+        <a href="#experience" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Experience</a>
+        <a href="#writing" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Writing</a>
+        <a href="#contact" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Contact</a>
+        <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer"
+           class="mt-1 rounded-lg bg-slate-900 px-3 py-2 text-center text-sm font-semibold text-white">
+          GitHub &#8599;
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-brand-soft px-3 py-1 font-mono text-xs font-semibold text-brand-indigo">
+            Cloud, DevOps &amp; AI Engineering
+          </span>
+          <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+            Building practical cloud platforms, open-source FinOps tools, and intelligent DevOps automation.
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            I'm <strong class="font-semibold text-slate-900">Anuradha Iyer</strong>, a Cloud &amp; DevOps Engineer focused on AWS architecture, infrastructure automation, cloud security, cost optimization, and emerging AI-driven engineering workflows.
+          </p>
+
+          <!-- Tech Pill Strip -->
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">AWS</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">Terraform</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">Kubernetes</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">Docker</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">Python</span>
+            <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">Agentic AI</span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#aws-insights"
+               class="inline-flex items-center justify-center rounded-xl bg-brand-indigo px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors">
+              Explore AWS Insights
+            </a>
+            <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+              GitHub Profile &#8599;
+            </a>
+            <a href="https://www.linkedin.com/in/iyeranuradha" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+              LinkedIn &#8599;
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Mini Well-Architected Overview Preview -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-200/50">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand-indigo to-brand-blue font-mono text-xs font-bold text-white">&gt;_</span>
+                <span class="text-sm font-bold text-slate-900">AWS Insights</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="rounded bg-amber-50 border border-amber-200 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700">DEMO DATA</span>
+                <span class="font-mono text-[11px] text-slate-500">as of 4 Oct 2026</span>
+              </div>
+            </div>
+
+            <!-- Semicircular Gauge -->
+            <div class="mt-4 flex flex-col items-center">
+              <svg viewBox="0 0 220 120" class="w-48" role="img" aria-label="Overall Well-Architected sample score gauge showing 76 percent">
+                <defs>
+                  <linearGradient id="heroGauge" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#5B4CE6" />
+                    <stop offset="100%" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+                <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round" />
+                <path d="M 20 105 A 90 90 0 0 1 174 42" fill="none" stroke="url(#heroGauge)" stroke-width="14" stroke-linecap="round" />
+                <text x="110" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="#5B4CE6">76%</text>
+                <text x="110" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748B">OVERALL SCORE &middot; 2 OF 6 PILLARS</text>
+              </svg>
+              <p class="mt-1 font-mono text-[11px] text-slate-500">0 needing attention &middot; 4 planned pillars</p>
+            </div>
+
+            <!-- Enabled Pillar Mini Cards -->
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <a href="https://anuradhaviyer.github.io/aws-insights-demo/cost-dashboard.html" target="_blank" rel="noopener noreferrer"
+                 class="block rounded-xl border border-indigo-200 bg-brand-tint p-3 hover:border-brand-indigo transition-colors">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-800">Cost Opt.</span>
+                  <span class="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-700">GOOD</span>
+                </div>
+                <div class="mt-1.5 font-mono text-2xl font-bold text-slate-900">91%</div>
+                <p class="mt-0.5 text-[10px] leading-snug text-slate-600">$12,279 forecast vs $12,000 budget &middot; $60/mo idle</p>
+              </a>
+
+              <a href="https://anuradhaviyer.github.io/aws-insights-demo/security-dashboard.html" target="_blank" rel="noopener noreferrer"
+                 class="block rounded-xl border border-indigo-200 bg-brand-tint p-3 hover:border-brand-indigo transition-colors">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-800">Security</span>
+                  <span class="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-amber-700">FAIR</span>
+                </div>
+                <div class="mt-1.5 font-mono text-2xl font-bold text-slate-900">60%</div>
+                <p class="mt-0.5 text-[10px] leading-snug text-slate-600">18 passed &middot; 12 failed &middot; 1 not scored</p>
+              </a>
+            </div>
+
+            <!-- Planned Pillars Row -->
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500">Reliability</span>
+              <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500">Operational Excellence</span>
+              <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500">Performance</span>
+              <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[10px] text-slate-500">Sustainability</span>
+            </div>
+
+            <div class="mt-4 border-t border-slate-100 pt-3 text-center">
+              <a href="https://anuradhaviyer.github.io/aws-insights-demo/index.html" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue transition-colors">
+                Open Live Demo &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Flagship Project — AWS Insights -->
+    <section id="aws-insights" class="border-y border-slate-200 bg-white py-16 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-brand-soft px-3 py-1 font-mono text-xs font-semibold text-brand-indigo">Featured Open-Source Project</span>
+          <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs font-medium text-slate-700">Apache 2.0 License</span>
+          <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-medium text-emerald-700">Built for Small Teams, NGOs &amp; Nonprofits</span>
+        </div>
+
+        <div class="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-3xl">
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">AWS Insights</h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-600">
+              A self-hosted, open-source Well-Architected governance, security, and FinOps dashboard deployed inside your own AWS account—built so lean engineering teams, NGOs, and nonprofits get clear posture visibility without expensive SaaS per-seat licensing. Runs with <strong class="font-semibold text-slate-900">no paid Cost Explorer API calls</strong> and provides <strong class="font-semibold text-slate-900">framework-aligned technical checks and posture visibility</strong> (not a certification or compliance guarantee).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="https://anuradhaviyer.github.io/aws-insights-demo/index.html" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center rounded-xl bg-brand-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors">
+              View Live Demo &#8599;
+            </a>
+            <a href="https://github.com/AnuradhaVIyer/aws-insights" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+              GitHub Repo (Apache 2.0) &#8599;
+            </a>
+          </div>
+        </div>
+
+        <!-- Accessible ARIA Tabs -->
+        <div class="mt-10">
+          <div role="tablist" aria-label="AWS Insights views" class="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+            <button role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0"
+                    class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">
+              Overview &amp; Roadmap
+            </button>
+            <button role="tab" id="tab-cost" aria-selected="false" aria-controls="panel-cost" tabindex="-1"
+                    class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">
+              Cost &amp; Credits Dashboard
+            </button>
+            <button role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" tabindex="-1"
+                    class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">
+              Security &amp; Compliance
+            </button>
+          </div>
+
+          <!-- Tab Panel 1: Overview & Roadmap -->
+          <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" class="mt-6">
+            <div class="grid gap-6 lg:grid-cols-3">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wide text-slate-500">Overall Score (Demo)</p>
+                <p class="mt-2 font-mono text-4xl font-bold text-brand-indigo">76%</p>
+                <p class="mt-1 text-sm text-slate-600">Simple average across <strong>2 of 6</strong> enabled Well-Architected pillars. Strongest: Cost Optimization (91%). Weakest: Security (60%).</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wide text-slate-500">Self-Hosted Architecture</p>
+                <div class="mt-3 space-y-2 font-mono text-xs text-slate-700">
+                  <div class="rounded-lg border border-slate-200 bg-white px-3 py-2">1. EventBridge Schedule</div>
+                  <div class="text-center text-slate-400">&darr;</div>
+                  <div class="rounded-lg border border-slate-200 bg-white px-3 py-2">2. Python Lambda Scanners</div>
+                  <div class="text-center text-slate-400">&darr;</div>
+                  <div class="rounded-lg border border-slate-200 bg-white px-3 py-2">3. S3 Static JSON + HTML Dashboards</div>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wide text-slate-500">Planned Pillars (4 of 6)</p>
+                <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                  <li class="flex items-center justify-between"><span>Reliability</span><span class="rounded bg-slate-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">PLANNED</span></li>
+                  <li class="flex items-center justify-between"><span>Operational Excellence</span><span class="rounded bg-slate-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">PLANNED</span></li>
+                  <li class="flex items-center justify-between"><span>Performance Efficiency</span><span class="rounded bg-slate-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">PLANNED</span></li>
+                  <li class="flex items-center justify-between"><span>Sustainability</span><span class="rounded bg-slate-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600">PLANNED</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Panel 2: Cost & Credits -->
+          <div role="tabpanel" id="panel-cost" aria-labelledby="tab-cost" hidden class="mt-6">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">32-Day Spend</p>
+                <p class="mt-1 font-mono text-2xl font-bold text-slate-900">$12,681</p>
+                <p class="mt-1 text-xs text-slate-600">vs $12,697 prorated budget (&minus;$15.77)</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">AWS Credits</p>
+                <p class="mt-1 font-mono text-2xl font-bold text-slate-900">$2,400</p>
+                <p class="mt-1 text-xs text-slate-600">of $5,000 granted &middot; exp. 31 Mar 2027</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Month-End Forecast</p>
+                <p class="mt-1 font-mono text-2xl font-bold text-slate-900">$12,144 / $12,088</p>
+                <p class="mt-1 text-xs text-slate-600">Daily-avg / day-of-week weighted</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Idle Resources</p>
+                <p class="mt-1 font-mono text-2xl font-bold text-emerald-700">$60.00/mo</p>
+                <p class="mt-1 text-xs text-slate-600">6 unattached/idle resources found</p>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-col justify-between gap-4 rounded-xl border border-indigo-100 bg-brand-tint p-4 sm:flex-row sm:items-center">
+              <p class="text-xs leading-relaxed text-slate-700">
+                <strong>Sample window note:</strong> The Cost dashboard displays a 32-day sample window (24 Aug &ndash; 24 Sept 2026: $396.28/day avg, $478.00 peak day, +23% YoY), computed from data on file with <strong>no paid Cost Explorer API calls</strong>. Separate from the Overview's monthly $12,000 budget card ($12,279 forecast).
+              </p>
+              <a href="https://anuradhaviyer.github.io/aws-insights-demo/cost-dashboard.html" target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+                Open Cost Demo &#8599;
+              </a>
+            </div>
+          </div>
+
+          <!-- Tab Panel 3: Security & Compliance -->
+          <div role="tabpanel" id="panel-security" aria-labelledby="tab-security" hidden class="mt-6">
+            <div class="grid gap-6 lg:grid-cols-2">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <div class="flex items-center justify-between">
+                  <p class="font-mono text-xs font-semibold uppercase text-slate-500">Security Score (Scan: 4 Oct 2026)</p>
+                  <span class="rounded bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700">+2 pts vs 27 Sept</span>
+                </div>
+                <p class="mt-2 font-mono text-4xl font-bold text-slate-900">60%</p>
+                <p class="mt-1 text-sm text-slate-600">31 checks: <strong>18 passed</strong> &middot; <strong>12 failed</strong> &middot; <strong>1 not scored</strong> &middot; 6 fixed recently.</p>
+                <div class="mt-4 grid grid-cols-4 gap-2 text-center font-mono text-xs">
+                  <div class="rounded-lg border border-red-200 bg-red-50 py-2 text-red-700"><strong>1</strong><span class="block text-[10px]">Critical</span></div>
+                  <div class="rounded-lg border border-amber-200 bg-amber-50 py-2 text-amber-700"><strong>3</strong><span class="block text-[10px]">High</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-white py-2 text-slate-700"><strong>6</strong><span class="block text-[10px]">Medium</span></div>
+                  <div class="rounded-lg border border-slate-200 bg-white py-2 text-slate-700"><strong>3</strong><span class="block text-[10px]">Low</span></div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <p class="font-mono text-xs font-semibold uppercase text-slate-500">Framework-Aligned Technical Checks</p>
+                <div class="mt-3 space-y-3 text-sm">
+                  <div>
+                    <div class="flex justify-between font-mono text-xs"><span>HIPAA-aligned technical checks (17/24)</span><strong>71%</strong></div>
+                    <div class="mt-1 h-2 rounded-full bg-slate-200"><div class="h-2 rounded-full bg-brand-blue" style="width:71%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-mono text-xs"><span>CIS AWS Foundations (12/18)</span><strong>67%</strong></div>
+                    <div class="mt-1 h-2 rounded-full bg-slate-200"><div class="h-2 rounded-full bg-brand-blue" style="width:67%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-mono text-xs"><span>SOC 2 (14/24)</span><strong>58%</strong></div>
+                    <div class="mt-1 h-2 rounded-full bg-slate-200"><div class="h-2 rounded-full bg-brand-blue" style="width:58%"></div></div>
+                  </div>
+                </div>
+                <p class="mt-4 text-xs text-slate-600">
+                  Findings carry remediation cost tags (<span class="font-mono font-semibold text-emerald-700">Free</span>, <span class="font-mono font-semibold text-amber-700">$ / $$</span>, <span class="font-mono font-semibold text-slate-700">OPTIONAL</span>) so small teams aren't penalized for optional paid services like GuardDuty.
+                </p>
+                <div class="mt-3">
+                  <a href="https://anuradhaviyer.github.io/aws-insights-demo/security-dashboard.html" target="_blank" rel="noopener noreferrer"
+                     class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+                    Open Security Demo &#8599;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Other Engineering Projects -->
+    <section id="projects" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Other Engineering Projects</h2>
+      <p class="mt-2 text-base text-slate-600">Open-source utilities, cloud-native tooling, and infrastructure automation architectures.</p>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <!-- tfcost -->
+        <article class="card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">tfcost</h3>
+              <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">Public Repo</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Python CLI utility that parses Terraform HCL and <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">.tfvars</code> files to estimate monthly AWS infrastructure costs using the AWS Pricing API before deployment.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
+              <span class="rounded bg-slate-100 px-2 py-0.5">Python</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">Terraform</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">AWS Pricing API</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">FinOps</span>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <a href="https://github.com/AnuradhaVIyer/tfcost" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+              View Repository &#8599;
+            </a>
+          </div>
+        </article>
+
+        <!-- kube-matrix-2 -->
+        <article class="card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-slate-900">kube-matrix-2</h3>
+              <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">Public Repo</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Kubernetes engineering and matrix tooling repository exploring container orchestration patterns, cluster workflows, and practical cloud-native operations.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
+              <span class="rounded bg-slate-100 px-2 py-0.5">Kubernetes</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">Docker</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">Cloud-Native</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">DevOps</span>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <a href="https://github.com/AnuradhaVIyer/kube-matrix-2" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+              View Repository &#8599;
+            </a>
+          </div>
+        </article>
+
+        <!-- Impacts-CI -->
+        <article class="card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Impacts-CI</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              TypeScript GitHub Action for predictive test selection across unit, integration, and end-to-end test suites to speed up CI/CD feedback loops.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
+              <span class="rounded bg-slate-100 px-2 py-0.5">TypeScript</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">GitHub Actions</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">CI/CD</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">Testing</span>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+              Explore on GitHub &#8599;
+            </a>
+          </div>
+        </article>
+
+        <!-- dmi-lms -->
+        <article class="card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">dmi-lms Cloud Architecture</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              GDPR-aligned Moodle 5.2.1 LMS deployed on AWS (<code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">eu-north-1</code>) with modular Terraform and Ansible infrastructure automation for multi-environment setups.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
+              <span class="rounded bg-slate-100 px-2 py-0.5">AWS</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">Terraform</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">Ansible</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5">GDPR</span>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+              View Profile &#8599;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: About, Skills & Experience -->
+    <section id="about" class="border-y border-slate-200 bg-white py-16 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">About Me</h2>
+          <p class="mt-3 text-base leading-relaxed text-slate-600">
+            Based in Mumbai/Thane, India, I build practical cloud infrastructure, DevOps automation, and AI-assisted engineering workflows. I care deeply about lean, low-overhead architectures that give teams clear security and cost visibility without unnecessary SaaS bloat.
+          </p>
+        </div>
+
+        <!-- Technical Skills -->
+        <div id="skills" class="mt-12">
+          <h3 class="text-lg font-bold text-slate-900">Technical Skills</h3>
+          <div class="mt-4 grid gap-5 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h4 class="font-mono text-xs font-bold uppercase tracking-wide text-brand-indigo">Cloud &amp; FinOps</h4>
+              <p class="mt-3 text-sm leading-relaxed text-slate-700">AWS, IAM, S3, Lambda, EventBridge, CloudFormation, VPC, KMS, FOCUS 1.2, Cost Optimization, Security Posture</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h4 class="font-mono text-xs font-bold uppercase tracking-wide text-brand-indigo">DevOps, IaC &amp; Containers</h4>
+              <p class="mt-3 text-sm leading-relaxed text-slate-700">Terraform, Ansible, Kubernetes, Docker, Linux, Git / GitHub Actions, CI/CD, Moodle LMS</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h4 class="font-mono text-xs font-bold uppercase tracking-wide text-brand-indigo">AI &amp; Development</h4>
+              <p class="mt-3 text-sm leading-relaxed text-slate-700">Python, TypeScript, Amazon Bedrock, AgentCore, Strands Agents SDK, MCP, LLM Evals</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Experience & Contributions -->
+        <div id="experience" class="mt-12">
+          <h3 class="text-lg font-bold text-slate-900">Selected Experience &amp; Contributions</h3>
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 class="text-sm font-bold text-slate-900">Tech Lead &mdash; Cloud Infrastructure (DMI)</h4>
+              <p class="font-mono text-xs text-slate-500">The CloudAdvisory Oy (Finland, Remote)</p>
+              <p class="mt-2 text-sm text-slate-600">Leading modular Terraform and Ansible automation and multi-environment architecture for an EU-hosted Moodle 5.2.1 platform on AWS (<code class="font-mono text-xs">eu-north-1</code>).</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 class="text-sm font-bold text-slate-900">Volunteer Co-Mentor, DevOps Micro Internship</h4>
+              <p class="font-mono text-xs text-slate-500">The CloudAdvisory Cohort</p>
+              <p class="mt-2 text-sm text-slate-600">Mentoring interns across Linux, Git/GitHub, Ansible, AWS, Azure, Terraform, Docker, Kubernetes, and CI/CD&mdash;reviewing and grading hands-on submissions.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 class="text-sm font-bold text-slate-900">Open-Source Creator &amp; Builder</h4>
+              <p class="font-mono text-xs text-slate-500">Independent</p>
+              <p class="mt-2 text-sm text-slate-600">Authoring <code class="font-mono text-xs">aws-insights</code>, <code class="font-mono text-xs">tfcost</code>, <code class="font-mono text-xs">kube-matrix-2</code>, and <code class="font-mono text-xs">Impacts-CI</code>, with early-adopter pilots validating AWS cost and security visibility workflows.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 class="text-sm font-bold text-slate-900">Founder &amp; Tech Leadership Background</h4>
+              <p class="font-mono text-xs text-slate-500">Anvean Technologies &middot; Callify.ai &middot; Tech Mahindra</p>
+              <p class="mt-2 text-sm text-slate-600">Previously founded Anvean Technologies (AWS APN Consulting Partner), led AI/BOT architecture at Callify.ai, and served as Tech Lead at Tech Mahindra.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 & 6: Certifications & Writing -->
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div id="certifications">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Certifications &amp; Community</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-slate-900">AWS Certified Cloud Practitioner</p>
+            <p class="mt-1 text-xs text-slate-600">Re-certified &middot; AWS re/Start Graduate</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-slate-900">Udacity &times; AWS AI &amp; ML Scholars</p>
+            <p class="mt-1 text-xs text-slate-600">Agentic AI Development &amp; Future AWS Agent Engineer</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-slate-900">VMware vSphere [V8] &amp; VCTA</p>
+            <p class="mt-1 text-xs text-slate-600">Data Center Virtualization</p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <a href="https://www.credly.com/users/anuradha.iyer" target="_blank" rel="noopener noreferrer"
+             class="font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">
+            View Verified Badges on Credly &#8599;
+          </a>
+        </div>
+      </div>
+
+      <div id="writing" class="mt-16">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Technical Writing</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <article class="card-hover rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-base font-bold text-slate-900">The Cloud Excellence Journal</h3>
+            <p class="mt-2 text-sm text-slate-600">Monthly LinkedIn newsletter summarizing AWS Well-Architected Framework pillars.</p>
+            <a href="https://www.linkedin.com/newsletters/the-cloud-excellence-journal-7523752448499507201/" target="_blank" rel="noopener noreferrer"
+               class="mt-4 inline-block font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">Read on LinkedIn &#8599;</a>
+          </article>
+          <article class="card-hover rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-base font-bold text-slate-900">AWS Security &amp; Cost Series</h3>
+            <p class="mt-2 text-sm text-slate-600">12-week AWS Security Best Practices series &amp; 8-week AWS Cost Optimization series.</p>
+            <a href="https://lnkd.in/p/dyjc5VCc" target="_blank" rel="noopener noreferrer"
+               class="mt-4 inline-block font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">Explore Series &#8599;</a>
+          </article>
+          <article class="card-hover rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="text-base font-bold text-slate-900">MicroVMs: The Hidden Engine Behind Serverless</h3>
+            <p class="mt-2 text-sm text-slate-600">Technical deep dive exploring serverless isolation and execution on Medium.</p>
+            <a href="https://medium.com/@anuradha.iyer/microvms-the-hidden-engine-behind-serverless-02480678a312" target="_blank" rel="noopener noreferrer"
+               class="mt-4 inline-block font-mono text-xs font-semibold text-brand-indigo hover:text-brand-blue">Read on Medium &#8599;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Contact -->
+    <section id="contact" class="border-t border-slate-200 bg-white py-16">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-indigo-100 bg-brand-tint p-8 sm:p-10">
+          <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Let's Connect</h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            Open to conversations around cloud platforms, open-source FinOps and security tooling, and DevOps collaboration.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <a href="https://www.linkedin.com/in/iyeranuradha" target="_blank" rel="noopener noreferrer"
+               class="rounded-xl bg-brand-indigo px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors">LinkedIn &#8599;</a>
+            <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer"
+               class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">GitHub &#8599;</a>
+            <a href="https://medium.com/@anuradha.iyer" target="_blank" rel="noopener noreferrer"
+               class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">Medium &#8599;</a>
+            <a href="https://www.credly.com/users/anuradha.iyer" target="_blank" rel="noopener noreferrer"
+               class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">Credly &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-slate-50 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>Built by <strong class="font-semibold text-slate-800">Anuradha Iyer</strong> &mdash; Cloud / DevOps / AI Engineering</p>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://github.com/AnuradhaVIyer" target="_blank" rel="noopener noreferrer" class="hover:text-brand-indigo">GitHub</a>
+        <a href="https://www.linkedin.com/in/iyeranuradha" target="_blank" rel="noopener noreferrer" class="hover:text-brand-indigo">LinkedIn</a>
+        <a href="https://anuradhaviyer.github.io/aws-insights-demo/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-brand-indigo">AWS Insights Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Tabs & Mobile Menu JS -->
+  <script>
+    (function () {
+      // Mobile menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            menuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Accessible ARIA tabs with keyboard support
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab) {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== tab.getAttribute('aria-controls');
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          let nextIndex = null;
+          if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIndex = 0;
+          else if (e.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex !== null) {
+            e.preventDefault();
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex]);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
